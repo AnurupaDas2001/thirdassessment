@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h1>All Blogs</h1>
+
+<% if (message.length > 0) { %>
+  <p><%= message %></p>
+<% } %>
+
+<% if (blogs.length === 0) { %>
+  <p>No blogs found.</p>
+<% } %>
+
+<ul>
+  <% blogs.forEach(blog => { %>
+    <li>
+      <a href="/blogs/<%= blog._id %>"><%= blog.title %></a> 
+      by <%= blog.author.name %>
+    </li>
+  <% }) %>
+</ul>
+
+<a href="/blogs/create">Create Blog</a>
+<%- include('../partials/footer') %>

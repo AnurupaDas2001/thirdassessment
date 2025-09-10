@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h1>Dashboard</h1>
+
+<% if (message.length > 0) { %>
+  <p><%= message %></p>
+<% } %>
+
+<ul>
+  <li><a href="/blogs">View Blogs</a></li>
+  <li><a href="/blogs/create">Create Blog</a></li>
+  <% if (req.cookies.adminToken) { %>
+    <li><a href="/users">Manage Users</a></li>
+  <% } %>
+</ul>
+
+<%- include('./partials/footer') %>
